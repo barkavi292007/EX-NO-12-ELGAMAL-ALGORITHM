@@ -1,4 +1,4 @@
-# EX-NO-12-ELGAMAL-ALGORITHM
+2# EX-NO-12-ELGAMAL-ALGORITHM
 
 ## AIM:
 To Implement ELGAMAL ALGORITHM
@@ -24,9 +24,66 @@ To Implement ELGAMAL ALGORITHM
 6. Security: The security of the ElGamal algorithm relies on the difficulty of solving the discrete logarithm problem in a large prime field, making it secure for encryption.
 
 ## Program:
+```
+#include <stdio.h>
 
+// Function for modular exponentiation
+int power(int a, int b, int p)
+{
+    int result = 1;
+
+    for (int i = 0; i < b; i++)
+        result = (result * a) % p;
+
+    return result;
+}
+
+// Function to find modular inverse
+int modInverse(int a, int p)
+{
+    for (int i = 1; i < p; i++)
+    {
+        if ((a * i) % p == 1)
+            return i;
+    }
+    return -1;
+}
+
+int main()
+{
+    int p = 23, g = 5;
+    int x = 6, k = 3, m = 10;
+    int y, c1, c2, shared;
+    int decrypted;
+
+    // Key Generation
+    y = power(g, x, p);
+
+    printf("ElGamal Algorithm\n");
+
+    printf("\nPublic Key: (%d, %d, %d)", p, g, y);
+    printf("\nPrivate Key: %d", x);
+
+    // Encryption
+    c1 = power(g, k, p);
+    shared = power(y, k, p);
+    c2 = (m * shared) % p;
+
+    printf("\n\nOriginal Message: %d", m);
+    printf("\nEncrypted Message: (%d, %d)", c1, c2);
+
+    // Decryption
+    shared = power(c1, x, p);
+    decrypted = (c2 * modInverse(shared, p)) % p;
+
+    printf("\nDecrypted Message: %d", decrypted);
+
+    return 0;
+}
+```
 
 ## Output:
+<img width="915" height="293" alt="image" src="https://github.com/user-attachments/assets/a0a435b6-7998-4ca0-b86e-5cdb3cd99697" />
 
 
 ## Result:
